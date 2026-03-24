@@ -1,0 +1,154 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "botak hubs",
+   LoadingTitle = "botak hubs Loading...",
+   LoadingSubtitle = "by botak hubs",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil,
+      FileName = "botakhubs"
+   },
+   KeySystem = false
+})
+
+-- TABS
+local TeleportTab = Window:CreateTab("Teleports", 4483362458)
+local UpgradeTab = Window:CreateTab("Upgrades", 4483362458)
+local PlayerTab = Window:CreateTab("Player", 4483362458)
+
+local player = game.Players.LocalPlayer
+
+-- ====================
+-- TELEPORT TAB
+-- ====================
+TeleportTab:CreateButton({
+   Name = "Celestial Zones",
+   Callback = function()
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            player.Character.HumanoidRootPart.CFrame = CFrame.new(2602.59302, 11.6962204, 583.775635, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+        end
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "Divine Zones",
+   Callback = function()
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            player.Character.HumanoidRootPart.CFrame = CFrame.new(3126.27417, 11.6962204, 583.652466, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+        end
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "Secret Zones",
+   Callback = function()
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            player.Character.HumanoidRootPart.CFrame = CFrame.new(2189.11987, 11.6962204, 583.775635, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+        end
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "Myticht Zones",
+   Callback = function()
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            player.Character.HumanoidRootPart.CFrame = CFrame.new(1707.05347, 11.6962204, 584.275696, 0, 0, 1, 0, 1, -0, -1, 0, 0)
+        end
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "Instant",
+   Callback = function()
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            player.Character.HumanoidRootPart.CFrame = CFrame.new(29.9113216, 16.7269974, 585.2724, 0, 0, 1, -0.000352363684, 0.999999881, 0, -0.999999881, -0.000352363742, 0)
+        end
+   end,
+})
+
+-- ====================
+-- UPGRADE TAB
+-- ====================
+UpgradeTab:CreateButton({
+   Name = "Speed Upgrade 1+",
+   Callback = function()
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("PurchaseSpeed"):FireServer(1)
+   end,
+})
+
+UpgradeTab:CreateButton({
+   Name = "Speed Upgrade 10+",
+   Callback = function()
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("PurchaseSpeed"):FireServer(10)
+   end,
+})
+
+UpgradeTab:CreateButton({
+   Name = "Carry Upgrade",
+   Callback = function()
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("PurchaseCarry"):FireServer()
+   end,
+})
+
+UpgradeTab:CreateButton({
+   Name = "Sell All",
+   Callback = function()
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("RequestSell"):FireServer("Inventory")
+   end,
+})
+
+-- ====================
+-- PLAYER TAB
+-- ====================
+PlayerTab:CreateSlider({
+   Name = "WalkSpeed",
+   Range = {1, 800},
+   Increment = 1,
+   CurrentValue = 16,
+   Flag = "SpeedSlider",
+   Callback = function(Value)
+        if player.Character and player.Character:FindFirstChild("Humanoid") then
+            player.Character.Humanoid.WalkSpeed = Value
+        end
+   end,
+})
+
+local infJumpEnabled = false
+PlayerTab:CreateToggle({
+   Name = "Infinite Jump",
+   CurrentValue = false,
+   Flag = "InfJump",
+   Callback = function(Value)
+        infJumpEnabled = Value
+   end,
+})
+
+game:GetService("UserInputService").JumpRequest:Connect(function()
+    if infJumpEnabled and player.Character and player.Character:FindFirstChild("Humanoid") then
+        player.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+    end
+end)
+
+local instantInteractEnabled = false
+PlayerTab:CreateToggle({
+   Name = "Instant Interact (Optimized)",
+   CurrentValue = false,
+   Flag = "InstantInteract",
+   Callback = function(Value)
+        instantInteractEnabled = Value
+   end,
+})
+
+-- Optimized Instant Interact
+task.spawn(function()
+    while task.wait(1) do
+        if instantInteractEnabled then
+            for _, v in pairs(workspace:GetDescendants()) do
+                if v:IsA("ProximityPrompt") then
+                    v.HoldDuration = 0
+                end
+            end
+        end
+    end
+end)
